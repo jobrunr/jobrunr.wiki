@@ -1,0 +1,45 @@
+The rules for carbon-aware scheduling, ordered from highest priority to lowest, are:
+1. If current time >= deadline, schedule immediately
+1. If we don't have day-ahead prices, wait until deadline because they might become available in the meantime. Worst case scenario we schedule at deadline.
+1. If the max hour we have in our data is before current time, then wait. Prices might became available later
+1. If Sunday is in deadline, see diagram 1 below
+1. If Saturday is in deadline, see diagram 1 below
+1. Schedule Job at ideal time
+
+**Diagram 1**  
+
+```mermaid
+flowchart TD
+    hasSunData{has data ?}
+    schedule(Schedule at
+     best hour)
+    Sunday{is Sunday 
+    included?} -->|Yes| hasSunData
+    hasSunData -->|Yes| schedule
+    hasSunData -->|No| Saturday3pm
+
+    Saturday3pm{is today=Saturday 
+    and hour>3pm ?}
+
+    Saturday3pm -->|Yes| sunNoDataBecauseError
+    sunNoDataBecauseError(Schedule at
+     best hour)
+
+    Saturday3pm -->|No| wait
+
+    Saturday{is Saturday 
+    included ?}
+    Sunday -->|No| Saturday
+    
+    Saturday --> |No| scheduleSaturdayNotIncluded
+    Saturday --> |Yes| SaturdayHasData
+
+    scheduleSaturday(Schedule
+    at best hour)
+    scheduleSaturdayNotIncluded(Schedule
+    at best hour)
+    SaturdayHasData{has data?}
+
+    SaturdayHasData -->|No| wait
+    SaturdayHasData -->|Yes| scheduleSaturday
+```
