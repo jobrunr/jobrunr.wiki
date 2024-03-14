@@ -43,3 +43,5 @@ flowchart TD
     SaturdayHasData -->|No| wait
     SaturdayHasData -->|Yes| scheduleSaturday
 ```
+
+Note: the rule you see on the diagram "current hour>3pm" is specific for the data provider "ENTSO-E", as the forecasted energy prices are usually available at 1pm CET time. If more providers are added, this needs modification in order to be more flexible.
