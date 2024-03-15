@@ -1,3 +1,19 @@
+# 2024-03-15
+User gives 2 java `Instant` objects: the start and the deadline.  
+We schedule the job from start until deadline at the time with the lowest carbon footprint.
+
+Rules:
+1. If current time >= deadline, schedule immediately
+1. If we don't have day-ahead prices, wait until deadline because they might become available in the meantime. Worst case scenario we schedule at deadline.
+1. If the max hour we have in our data is before current time, then wait. Prices might became available later
+1. Schedule Job at ideal time
+
+
+
+# 2024-03-13
+
+User gives a java `Instant`: the deadline. So, we schedule the job from now until deadline at the time with the lowest carbon footprint.
+
 The rules for carbon-aware scheduling, ordered from highest priority to lowest, are:
 1. If current time >= deadline, schedule immediately
 1. If we don't have day-ahead prices, wait until deadline because they might become available in the meantime. Worst case scenario we schedule at deadline.
