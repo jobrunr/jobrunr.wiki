@@ -4,6 +4,7 @@ We schedule the job from start until deadline at the time with the lowest carbon
 
 Rules:
 1. If current time >= deadline, schedule immediately
+1. If start < now, then start = now
 1. If we don't have day-ahead prices, wait until deadline because they might become available in the meantime. Worst case scenario we schedule at deadline.
 1. If the max hour we have in our data is before current time, then wait. Prices might became available later
 1. Schedule Job at ideal time
